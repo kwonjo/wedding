@@ -374,7 +374,6 @@ function pick(id,seat){
  const half=Math.floor(t.seats/2),cols=document.createElement("div");
  cols.style.cssText="display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:start;margin-top:4px";
  const cL=document.createElement("div"),cR=document.createElement("div"),extra=document.createElement("div");
- [[cL,"Seats 1-"+half],[cR,"Seats "+(half+1)+"-"+t.seats]].forEach(([c,txt])=>{const k=document.createElement("div");k.textContent=txt;k.style.cssText="font-size:12px;color:var(--mute);padding:2px 6px";c.appendChild(k);});
  l.forEach(x=>{const p=document.createElement("div");p.style.cssText="padding:4px 6px;font-size:17px;line-height:1.2";const a=document.createElement("span");a.textContent=x[2]?lb+"-"+x[2]+"  ":"";a.style.cssText="font-weight:700;font-size:14px";const nm=document.createElement("span");nm.textContent=x[0];nm.style.cssText='font-size:17.5px';p.append(a,nm);
   p.style.cursor="pointer";
   p.setAttribute("role","button");p.setAttribute("tabindex","0");
