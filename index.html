@@ -229,11 +229,12 @@ const SEATING={
 "Reed Hodges", /* head-9 left */
 "Charilie Prior", /* head-10 left */
 "", /* head-11 right */
-"Zach Drum", /* head-12 right */
+"", /* head-12 right */
 "Louis Le", /* head-13 right */
 "Karlee Schell", /* head-14 right */
 "Arlene Ramirez", /* head-15 right */
 "Kennedy Kirtland", /* head-16 right */
+"Zach Drum", /* head-17 right */
 ],
 /* TABLE 1 */
 "1":[
@@ -256,22 +257,22 @@ const SEATING={
 ],
 /* TABLE 2 */
 "2":[
-"", /* 2-1 left */
-"", /* 2-2 left */
-"", /* 2-3 left */
-"Cynthia Bridgers", /* 2-4 left */
-"Arnom Bridgers", /* 2-5 left */
+"Cynthia Bridgers", /* 2-1 left */
+"Arnom Bridgers", /* 2-2 left */
+"Bill Davis", /* 2-3 left */
+"Laura Reed", /* 2-4 left */
+"Hadley Reed", /* 2-5 left */
 "", /* 2-6 left */
-"", /* 2-7 left */
-"Mary Davis", /* 2-8 left */
-"Jake Davis", /* 2-9 right */
-"Amy Davis", /* 2-10 right */
-"Michael Davis", /* 2-11 right */
-"Eliza James", /* 2-12 right */
-"Sherry Day", /* 2-13 right */
-"Pete Bearden", /* 2-14 right */
-"Pam Bearden", /* 2-15 right */
-"Timothy Davis", /* 2-16 right */
+"Mary Davis", /* 2-7 left */
+"Josephine Locklear", /* 2-8 left */
+"Kelli Pratt", /* 2-9 right */
+"Joseph Smith", /* 2-10 right */
+"Mary Riley", /* 2-11 right */
+"Steven Riley", /* 2-12 right */
+"Amelia Merrick", /* 2-13 right */
+"Jake Davis", /* 2-14 right */
+"Amy Davis", /* 2-15 right */
+"Michael Davis", /* 2-16 right */
 ],
 /* TABLE 3 */
 "3":[
@@ -294,33 +295,33 @@ const SEATING={
 ],
 /* TABLE 4 */
 "4":[
-"Steven Riley", /* 4-1 left */
-"Mary Riley", /* 4-2 left */
-"", /* 4-3 left */
-"", /* 4-4 left */
-"", /* 4-5 left */
-"", /* 4-6 left */
-"", /* 4-7 left */
-"", /* 4-8 left */
-"Joseph Smith", /* 4-9 right */
-"Kelli Pratt", /* 4-10 right */
-"", /* 4-11 right */
-"", /* 4-12 right */
-"", /* 4-13 right */
+"", /* 4-1 left */
+"", /* 4-2 left */
+"Edward Prince", /* 4-3 left */
+"Joanna Prince", /* 4-4 left */
+"Sherry Day", /* 4-5 left */
+"Eliza James", /* 4-6 left */
+"Scott Davis", /* 4-7 left */
+"Timothy Davis", /* 4-8 left */
+"Chase Wing", /* 4-9 right */
+"Pierce Wing", /* 4-10 right */
+"Ashley Wing", /* 4-11 right */
+"Robbie Kearney", /* 4-12 right */
+"Ted", /* 4-13 right */
 "", /* 4-14 right */
-"", /* 4-15 right */
-"", /* 4-16 right */
+"Pam Bearden", /* 4-15 right */
+"Pete Bearden", /* 4-16 right */
 ],
 /* TABLE 5 */
 "5":[
-"Jaie Johnson", /* 5-1 left */
-"Al Smith", /* 5-2 left */
+"Al Smith", /* 5-1 left */
+"Jaie Johnson", /* 5-2 left */
 "Taylor Clodfelter", /* 5-3 left */
 "Rhett Clodfelter", /* 5-4 left */
 "Tim McGee", /* 5-5 right */
 "Sabrina McGee", /* 5-6 right */
 "Erin Davis", /* 5-7 right */
-"", /* 5-8 right */
+"Hunter Tsitouris", /* 5-8 right */
 ],
 };
 /* Guests not seated yet (just names): */
@@ -328,9 +329,9 @@ const UNSEATED=[];
 let GUESTS=[];
 Object.keys(SEATING).forEach(t=>SEATING[t].forEach((n,i)=>{if(n)GUESTS.push([n,t,i+1,""]);}));
 UNSEATED.forEach(n=>GUESTS.push([n,"",null,""]));
-/* Head table: 10 seats left (1–10), 6 right (11–16) = 16. Tables 1–4 seat 16; table 5 seats 8. Total 88. */
+/* Head table: 10 seats left (1–10), 7 right (11–17) = 17. Tables 1–4 seat 16; table 5 seats 8. Total 89. */
 const TABLES=[
-{id:"head",name:"Head Table",seats:16,x:24,y:190,w:30,h:140,lx:39,ly:260},
+{id:"head",name:"Head Table",seats:17,x:24,y:183,w:30,h:154,lx:39,ly:260},
 {id:"1",name:"Table 1",seats:16,x:65,y:45,w:30,h:130,lx:80,ly:120},
 {id:"3",name:"Table 3",seats:16,x:225,y:45,w:30,h:140,lx:240,ly:120},
 {id:"2",name:"Table 2",seats:16,x:65,y:345,w:30,h:140,lx:80,ly:420},
@@ -352,7 +353,7 @@ TABLES.forEach(t=>{
  const pos=[];
  if(t.id==="head"){
   for(let k=0;k<10;k++)pos.push([t.x-8,t.y+(t.h/10)*k+t.h/20]);
-  [0,1,2,7,8,9].forEach(k=>pos.push([t.x+t.w+8,t.y+(t.h/10)*k+t.h/20]));
+  [0,1,2,7,8,9,10].forEach(k=>pos.push([t.x+t.w+8,t.y+(t.h/11)*k+t.h/22]));
  }else{const half=t.seats/2,gap=t.h/half;for(let i=0;i<t.seats;i++){const left=i<half,k=left?i:i-half;pos.push([left?t.x-8:t.x+t.w+8,t.y+gap*k+gap/2]);}}
  pos.forEach((p,i)=>{
   const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
@@ -370,15 +371,20 @@ function pick(id,seat){
  const h=document.createElement("b");h.textContent=t.name+" · "+t.seats+" seats";b.appendChild(h);
  const lb=id==="head"?"Head":id;
  if(!l.length){const p=document.createElement("div");p.className="hint";p.textContent="No guests listed yet.";b.appendChild(p);}
- l.forEach(x=>{const p=document.createElement("div");p.style.cssText="padding:4px 0;font-size:16px";const a=document.createElement("span");a.textContent=x[2]?lb+"-"+x[2]+"  ":"";a.style.cssText="font-weight:700;font-size:15px";const nm=document.createElement("span");nm.textContent=x[0];nm.style.cssText='font-size:17px';p.append(a,nm);
+ const half=Math.floor(t.seats/2),cols=document.createElement("div");
+ cols.style.cssText="display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:start;margin-top:4px";
+ const cL=document.createElement("div"),cR=document.createElement("div"),extra=document.createElement("div");
+ [[cL,"Seats 1-"+half],[cR,"Seats "+(half+1)+"-"+t.seats]].forEach(([c,txt])=>{const k=document.createElement("div");k.textContent=txt;k.style.cssText="font-size:12px;color:var(--mute);padding:2px 6px";c.appendChild(k);});
+ l.forEach(x=>{const p=document.createElement("div");p.style.cssText="padding:4px 6px;font-size:17px;line-height:1.2";const a=document.createElement("span");a.textContent=x[2]?lb+"-"+x[2]+"  ":"";a.style.cssText="font-weight:700;font-size:14px";const nm=document.createElement("span");nm.textContent=x[0];nm.style.cssText='font-size:17.5px';p.append(a,nm);
   p.style.cursor="pointer";
   p.setAttribute("role","button");p.setAttribute("tabindex","0");
   p.setAttribute("aria-label","Highlight "+x[0]+" at "+t.name+", seat "+x[2]);
   const highlight=()=>{pick(id,x[2]);const target=document.getElementById("s"+id+"-"+x[2]);if(target)target.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"});};
   p.onclick=highlight;
   p.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();highlight();}};
-  if(seat&&x[2]===seat){p.style.background="#13294B";p.style.color="#fff";p.style.borderRadius="8px";p.style.padding="4px 8px";}
-  b.appendChild(p);});
+  if(seat&&x[2]===seat){p.style.background="#13294B";p.style.color="#fff";p.style.borderRadius="8px";}
+  (x[2]?(x[2]<=half?cL:cR):extra).appendChild(p);});
+ if(l.length){cols.append(cL,cR);b.appendChild(cols);if(extra.childElementCount)b.appendChild(extra);}
 }
 function search(){
  const v=$("#q").value.trim().toLowerCase(),r=$("#res");r.textContent="";
@@ -395,9 +401,9 @@ function search(){
 }
 $("#q").addEventListener("input",search);
 let editing=false,sel=null,drag=null,rs=0,delIdx=null;
-try{const s=JSON.parse(localStorage.getItem("seating8")||"null");if(Array.isArray(s)&&s.length)GUESTS=s;}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("seating11")||"null");if(Array.isArray(s)&&s.length)GUESTS=s;}catch(e){}
 const pm=t=>{$("#pmsg").textContent=t;};
-function save(){try{localStorage.setItem("seating8",JSON.stringify(GUESTS));}catch(e){}}
+function save(){try{localStorage.setItem("seating11",JSON.stringify(GUESTS));}catch(e){}}
 function at(t,s){return GUESTS.findIndex(x=>x[1]===t&&x[2]===s);}
 function paint(){
  document.querySelectorAll(".seat").forEach(e=>{const p=e.id.slice(1).split("-");e.classList.toggle("occ",at(p[0],+p[1])>-1);if(sel!==null)e.classList.toggle("me",GUESTS[sel][1]===p[0]&&GUESTS[sel][2]===+p[1]);});
@@ -449,7 +455,7 @@ $("#lockbtn").onclick=()=>{editing=!editing;document.body.classList.toggle("edit
 $("#copybtn").onclick=()=>{const t="let GUESTS="+JSON.stringify(GUESTS)+";",o=$("#out");o.style.display="block";o.value=t;o.focus();o.select();o.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand("copy");}catch(e){}
  if(ok)pm("Copied! Paste it into your chat with Claude and send.");
  else{try{navigator.clipboard.writeText(t).then(()=>pm("Copied! Paste it into your chat with Claude and send."),()=>pm("Press and hold the text below, choose Select All, then Copy."));}catch(e){pm("Press and hold the text below, choose Select All, then Copy.");}}};
-$("#resetbtn").onclick=()=>{if(!rs){rs=1;$("#resetbtn").textContent="Tap again to confirm";return;}try{localStorage.removeItem("seating8");}catch(e){}location.reload();};
+$("#resetbtn").onclick=()=>{if(!rs){rs=1;$("#resetbtn").textContent="Tap again to confirm";return;}try{localStorage.removeItem("seating11");}catch(e){}location.reload();};
 $("#loadbtn").onclick=()=>{
  if(!editing){pm("Tap Unlock to edit first, then load the list.");return;}
  try{
