@@ -212,117 +212,109 @@ a.bc.ctr{cursor:pointer}
 <nav><a href="#seating" data-t="seating">Find Seat</a><a href="#map" data-t="map">Floor Plan</a><a href="#menu" data-t="menu">Menu</a><a href="#bingo" data-t="bingo">Bingo</a></nav>
 
 <script>
-/* ===== EDIT YOUR GUESTS HERE: ["Full Name", "tableId", optionalSeatNumber] (seats number down the left side first, then down the right) — ids: head, 1, 2, 3, 4, 5 ===== */
-/* ===== SEATING CHART: type a name between the quotes for each seat. Leave "" for an empty seat. =====
-   Seats go down the LEFT side first, then down the RIGHT side of each table. ===== */
+/* Seats are listed in seat-number order. Empty strings mark open seats. */
 const SEATING={
-/* HEAD TABLE */
-"head":[
-"Eunhee Bae", /* head-1 left */
-"Abby Cassario", /* head-2 left */
-"Edith March", /* head-3 left */
-"Yichen Lee", /* head-4 left */
-"Jo Kwon", /* head-5 left */
-"Drew Smith", /* head-6 left */
-"Keith Whitley", /* head-7 left */
-"Kenzie Smith", /* head-8 left */
-"Reed Hodges", /* head-9 left */
-"Charilie Prior", /* head-10 left */
-"", /* head-11 right */
-"", /* head-12 right */
-"Louis Le", /* head-13 right */
-"Karlee Schell", /* head-14 right */
-"Arlene Ramirez", /* head-15 right */
-"Kennedy Kirtland", /* head-16 right */
-"Zach Drum", /* head-17 right */
-],
-/* TABLE 1 */
-"1":[
-"", /* 1-1 left */
-"", /* 1-2 left */
-"Amanda BenDor", /* 1-3 left */
-"Todd BenDor", /* 1-4 left */
-"Youngsun Kwon", /* 1-5 left */
-"Semi Yang", /* 1-6 left */
-"Joanne Chen", /* 1-7 left */
-"Gigi Taylor", /* 1-8 left */
-"", /* 1-9 right */
-"Sandra Lazo de la Vega", /* 1-10 right */
-"Nora Schwaller", /* 1-11 right */
-"Ashley Dover", /* 1-12 right */
-"Lindsay Martin", /* 1-13 right */
-"Clemens Pilgram", /* 1-14 right */
-"Warren Christian", /* 1-15 right */
-"Sadie Wilson", /* 1-16 right */
-],
-/* TABLE 2 */
-"2":[
-"Cynthia Bridgers", /* 2-1 left */
-"Arnom Bridgers", /* 2-2 left */
-"Bill Davis", /* 2-3 left */
-"Laura Reed", /* 2-4 left */
-"Hadley Reed", /* 2-5 left */
-"", /* 2-6 left */
-"Mary Davis", /* 2-7 left */
-"Josephine Locklear", /* 2-8 left */
-"Kelli Pratt", /* 2-9 right */
-"Joseph Smith", /* 2-10 right */
-"Mary Riley", /* 2-11 right */
-"Steven Riley", /* 2-12 right */
-"Amelia Merrick", /* 2-13 right */
-"Jake Davis", /* 2-14 right */
-"Amy Davis", /* 2-15 right */
-"Michael Davis", /* 2-16 right */
-],
-/* TABLE 3 */
-"3":[
-"", /* 3-1 left */
-"Jiyeon Shin", /* 3-2 left */
-"Jiwoon Jeong", /* 3-3 left */
-"Mariko Azuma", /* 3-4 left */
-"Perry Wang", /* 3-5 left */
-"Kelly Hsu", /* 3-6 left */
-"Nandha Patel", /* 3-7 left */
-"Utsav Patel", /* 3-8 left */
-"", /* 3-9 right */
-"Mason Taylor", /* 3-10 right */
-"Casey Garr", /* 3-11 right */
-"Soohyun Yoon", /* 3-12 right */
-"Anne Hu", /* 3-13 right */
-"Enoch Chang", /* 3-14 right */
-"Tyler Yam", /* 3-15 right */
-"Baran Bodur", /* 3-16 right */
-],
-/* TABLE 4 */
-"4":[
-"", /* 4-1 left */
-"", /* 4-2 left */
-"Edward Prince", /* 4-3 left */
-"Joanna Prince", /* 4-4 left */
-"Sherry Day", /* 4-5 left */
-"Eliza James", /* 4-6 left */
-"Scott Davis", /* 4-7 left */
-"Timothy Davis", /* 4-8 left */
-"Chase Wing", /* 4-9 right */
-"Pierce Wing", /* 4-10 right */
-"Ashley Wing", /* 4-11 right */
-"Robbie Kearney", /* 4-12 right */
-"Ted", /* 4-13 right */
-"", /* 4-14 right */
-"Pam Bearden", /* 4-15 right */
-"Pete Bearden", /* 4-16 right */
-],
-/* TABLE 5 */
-"5":[
-"Al Smith", /* 5-1 left */
-"Jaie Johnson", /* 5-2 left */
-"Taylor Clodfelter", /* 5-3 left */
-"Rhett Clodfelter", /* 5-4 left */
-"Tim McGee", /* 5-5 right */
-"Sabrina McGee", /* 5-6 right */
-"Erin Davis", /* 5-7 right */
-"Hunter Tsitouris", /* 5-8 right */
-],
+  "head": [
+    "Eunhee Bae",
+    "Abby Cassario",
+    "Edith March",
+    "Yichen Lee",
+    "Jo Kwon",
+    "Drew Smith",
+    "Keith Whitley",
+    "Kenzie Smith",
+    "Reed Hodges",
+    "Charilie Prior",
+    "Jaie Johnson",
+    "Al Smith",
+    "Louis Le",
+    "Karlee Schell",
+    "Arlene Ramirez",
+    "Kennedy Kirtland",
+    "Zach Drum"
+  ],
+  "1": [
+    "Jaleesa Samoray",
+    "Chris Samoray",
+    "Amanda BenDor",
+    "Todd BenDor",
+    "Youngsun Kwon",
+    "Semi Yang",
+    "Joanne Chen",
+    "Gigi Taylor",
+    "Tyler Sloss",
+    "Sandra Lazo de la Vega",
+    "Nora Schwaller",
+    "Ashley Dover",
+    "Lindsay Martin",
+    "Victoria Szabo",
+    "Sadie Wilson",
+    "Warren Christian"
+  ],
+  "3": [
+    "Chia-Ching Wu",
+    "Jiyeon Shin",
+    "Jiwoon Jeong",
+    "Mariko Azuma",
+    "Soohyun Yoon",
+    "Nandha Patel",
+    "Utsav Patel",
+    "Baran Bodur",
+    "Clemens Pilgram",
+    "Mason Taylor",
+    "Casey Garr",
+    "Kelly Hsu",
+    "Perry Wang",
+    "Anne Hu",
+    "Enoch Chang",
+    "Tyler Yam"
+  ],
+  "2": [
+    "Rhett Clodfelter",
+    "Taylor Clodfelter",
+    "Cynthia Bridgers",
+    "Arnom Bridgers",
+    "Mary Davis",
+    "Jojo Locklear",
+    "Scott Davis",
+    "Timothy Davis",
+    "Bill Davis",
+    "Laura Reed",
+    "Hadley Reed",
+    "Jake Davis",
+    "Amy Davis",
+    "Michael Davis",
+    "Pam Bearden",
+    "Pete Bearden"
+  ],
+  "5": [
+    "Erin Davis",
+    "Katie Davis",
+    "Merri Neale",
+    "Thomas Neale",
+    "Megan Saunders",
+    "Sabrina McGee",
+    "Tim McGee",
+    ""
+  ],
+  "4": [
+    "Mary Riley",
+    "Steven Riley",
+    "Amelia Merrick",
+    "Hunter Tsitouris",
+    "Edward Prince",
+    "Joanna Prince",
+    "Sherry Day",
+    "Eliza James",
+    "Kelli Pratt",
+    "Joseph Smith",
+    "",
+    "Chase Wing",
+    "Pierce Wing",
+    "Ashley Wing",
+    "Robbie Kearney",
+    "Ted"
+  ]
 };
 /* Guests not seated yet (just names): */
 const UNSEATED=[];
@@ -371,7 +363,7 @@ function pick(id,seat){
  const h=document.createElement("b");h.textContent=t.name+" · "+t.seats+" seats";b.appendChild(h);
  const lb=id==="head"?"Head":id;
  if(!l.length){const p=document.createElement("div");p.className="hint";p.textContent="No guests listed yet.";b.appendChild(p);}
- const half=Math.floor(t.seats/2),cols=document.createElement("div");
+ const half=id==="head"?10:Math.floor(t.seats/2),cols=document.createElement("div");
  cols.style.cssText="display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:start;margin-top:4px";
  const cL=document.createElement("div"),cR=document.createElement("div"),extra=document.createElement("div");
  l.forEach(x=>{const p=document.createElement("div");p.style.cssText="padding:4px 6px;font-size:17px;line-height:1.2";const a=document.createElement("span");a.textContent=x[2]?lb+"-"+x[2]+"  ":"";a.style.cssText="font-weight:700;font-size:14px";const nm=document.createElement("span");nm.textContent=x[0];nm.style.cssText='font-size:17.5px';p.append(a,nm);
@@ -400,9 +392,9 @@ function search(){
 }
 $("#q").addEventListener("input",search);
 let editing=false,sel=null,drag=null,rs=0,delIdx=null;
-try{const s=JSON.parse(localStorage.getItem("seating11")||"null");if(Array.isArray(s)&&s.length)GUESTS=s;}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("seating-f9dbd083c75e")||"null");if(Array.isArray(s)&&s.length)GUESTS=s;}catch(e){}
 const pm=t=>{$("#pmsg").textContent=t;};
-function save(){try{localStorage.setItem("seating11",JSON.stringify(GUESTS));}catch(e){}}
+function save(){try{localStorage.setItem("seating-f9dbd083c75e",JSON.stringify(GUESTS));}catch(e){}}
 function at(t,s){return GUESTS.findIndex(x=>x[1]===t&&x[2]===s);}
 function paint(){
  document.querySelectorAll(".seat").forEach(e=>{const p=e.id.slice(1).split("-");e.classList.toggle("occ",at(p[0],+p[1])>-1);if(sel!==null)e.classList.toggle("me",GUESTS[sel][1]===p[0]&&GUESTS[sel][2]===+p[1]);});
@@ -454,7 +446,7 @@ $("#lockbtn").onclick=()=>{editing=!editing;document.body.classList.toggle("edit
 $("#copybtn").onclick=()=>{const t="let GUESTS="+JSON.stringify(GUESTS)+";",o=$("#out");o.style.display="block";o.value=t;o.focus();o.select();o.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand("copy");}catch(e){}
  if(ok)pm("Copied! Paste it into your chat with Claude and send.");
  else{try{navigator.clipboard.writeText(t).then(()=>pm("Copied! Paste it into your chat with Claude and send."),()=>pm("Press and hold the text below, choose Select All, then Copy."));}catch(e){pm("Press and hold the text below, choose Select All, then Copy.");}}};
-$("#resetbtn").onclick=()=>{if(!rs){rs=1;$("#resetbtn").textContent="Tap again to confirm";return;}try{localStorage.removeItem("seating11");}catch(e){}location.reload();};
+$("#resetbtn").onclick=()=>{if(!rs){rs=1;$("#resetbtn").textContent="Tap again to confirm";return;}try{localStorage.removeItem("seating-f9dbd083c75e");}catch(e){}location.reload();};
 $("#loadbtn").onclick=()=>{
  if(!editing){pm("Tap Unlock to edit first, then load the list.");return;}
  try{
