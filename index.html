@@ -394,14 +394,6 @@ function pick(id,seat){
  const t=TABLES.find(t=>t.id===id),l=GUESTS.filter(x=>x[1]===id).sort((a,b)=>(a[2]||999)-(b[2]||999));
  const b=$("#tinfo");b.textContent="";
  const h=document.createElement("b");h.textContent=t.name+" · "+t.seats+" seats";b.appendChild(h);
- if(!editing&&SEAT_MESSAGES.has(GUESTS[at(id,seat)]?.[0])){
-  const messageButton=document.createElement("button");
-  messageButton.type="button";
-  messageButton.className="btn";
-  messageButton.textContent="Open seat message";
-  messageButton.onclick=()=>openSeatMessage(id,seat);
-  b.appendChild(messageButton);
- }
  const lb=id==="head"?"Head":id;
  if(!l.length){const p=document.createElement("div");p.className="hint";p.textContent="No guests listed yet.";b.appendChild(p);}
  const half=id==="head"?10:Math.floor(t.seats/2),cols=document.createElement("div");
