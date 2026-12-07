@@ -151,7 +151,7 @@ a.bc.ctr{cursor:pointer}
 
 <section id="map">
 <h2>Seating Chart</h2>
-<p class="hint">Tap your table to see your seat, shown in dark navy.</p>
+<p class="hint">Tap your table to see your seat, shown in dark navy. Tap your name for a little surprise!</p>
 <div class="mapwrap"><svg viewBox="0 0 320 530" role="img" aria-label="Reception seating chart">
 <rect class="fx" id="bar" style="cursor:pointer" x="100" y="8" width="120" height="26" rx="4"/><text class="fl" x="160" y="25" style="pointer-events:none">Bar</text>
 
@@ -230,11 +230,11 @@ const SEATING={
     "Joanne Chen",
     "Jaie Johnson",
     "Al Smith",
-    "Louis Le",
     "Karlee Schell",
     "Arlene Ramirez",
     "Kennedy Kirtland",
-    "Zach Drum"
+    "Zach Drum",
+    "Louis Le"
   ],
   "1": [
     "Sandra Lazo de la Vega",
@@ -245,17 +245,18 @@ const SEATING={
     "Gigi Taylor",
     "Sadie Wilson",
     "Warren Christian",
+    "Tyler Sloss",
     "Jaleesa Samoray",
     "Chris Samoray",
     "Nora Schwaller",
     "Ashley Dover",
     "Lindsay Martin",
     "Victoria Szabo",
-    "Mariko Azuma",
     "Soohyun Yoon",
-    "Tyler Sloss"
+    "Mariko Azuma"
   ],
   "3": [
+    "Will O'Brian",
     "Moonsun Kang",
     "Jiwoon Jeong",
     "Jiyeon Shin",
@@ -263,8 +264,6 @@ const SEATING={
     "Clemens Pilgram",
     "Nandha Patel",
     "Utsav Patel",
-    "Baran Bodur",
-    "Will O'Brian",
     "Mason Taylor",
     "Casey Garr",
     "Kelly Hsu",
@@ -272,25 +271,25 @@ const SEATING={
     "Anne Hu",
     "Enoch Chang",
     "Tyler Yam",
-    ""
+    "Baran Bodur"
   ],
   "2": [
     "Cynthia Bridgers",
     "Arnom Bridgers",
-    "Mary Riley",
-    "Steven Riley",
-    "Mary Davis",
-    "Jojo Locklear",
     "Bill Davis",
     "Laura Reed",
+    "Hadley Reed",
+    "Katie Davis",
+    "Mary Davis",
+    "Jojo Locklear",
     "Joseph Smith",
     "Kelli Pratt",
+    "Mary Riley",
+    "Steven Riley",
     "Amelia Merrick",
-    "Amy Davis",
-    "Michael Davis",
     "Jake Davis",
-    "Hadley Reed",
-    "Katie Davis"
+    "Amy Davis",
+    "Michael Davis"
   ],
   "5": [
     "Erin Davis",
@@ -323,24 +322,35 @@ const SEATING={
 };
 /* Guests not seated yet (just names): */
 const SEAT_MESSAGES = new Map([
- ["Utsav Patel", "Ask Enoch/Tyler about Duke basketball"],
+ ["Utsav Patel", "Ask Tyler/Enoch about Duke bball"],
  ["Baran Bodur", "Ask Tyler about Fortnite"],
  ["Tyler Yam", "Ask Utsav/Baran which team is better: Duke or UNC"],
- ["Enoch Chang", "Ask Utsav about NYC life"],
- ["Anne Hu", "Ask Nandha about NYC life"],
+ ["Enoch Chang", "Ask Utsav/Nandha about NYC"],
+ ["Anne Hu", "Ask Chia-Ching where her family is"],
  ["Casey Garr", "Ask Kelly about book club"],
  ["Moonsun Kang", "Ask Jiwoon about Daejeon"],
- ["Will O'Brian", "Ask Mason about favorite place to eat in Cary"]
+ ["Will O'Brian", "Ask Mason about favorite place to eat in Cary"],
+ ["Mariko Azuma", "Ask Warren about his time in Japan"],
+ ["Lindsay Martin", "Ask Victoria about Duke culture"],
+ ["Todd BenDor", "Ask Youngsun about teaching in Korea"],
+ ["Ashley Dover", "Ask Nora about San Diego"],
+ ["Gigi Taylor", "Ask Semi about her flight"],
+ ["Victoria Szabo", "Ask Sadie about her department"],
+ ["Jiyeon Shin", "Ask Perry/Kelly about their cat"],
+ ["Nandha Patel", "Ask Clemens about Munich/LA/Minneapolis life"],
+ ["Clemens Pilgram", "Ask Enoch about HK"],
+ ["Chia-Ching Wu", "Ask Perry about pickleball"],
+ ["Kelly Hsu", "Ask Jiwoon about Cstat"]
 ]);
 const UNSEATED=[];
 let GUESTS=[];
 Object.keys(SEATING).forEach(t=>SEATING[t].forEach((n,i)=>{if(n)GUESTS.push([n,t,i+1,""]);}));
 UNSEATED.forEach(n=>GUESTS.push([n,"",null,""]));
-/* The last seat at Tables 1 and 3 is at the top. */
+/* Table 1 has eight seats on each side and seat 9 at the top; its name is listed on the right. */
 const TABLES=[
 {id:"head",name:"Head Table",seats:18,x:24,y:183,w:30,h:154,lx:39,ly:260},
-{id:"1",name:"Table 1",seats:17,topSeat:true,x:65,y:45,w:30,h:130,lx:80,ly:120},
-{id:"3",name:"Table 3",seats:17,topSeat:true,x:225,y:45,w:30,h:140,lx:240,ly:120},
+{id:"1",name:"Table 1",seats:17,leftSeats:8,topSeat:9,x:65,y:45,w:30,h:130,lx:80,ly:120},
+{id:"3",name:"Table 3",seats:16,x:225,y:45,w:30,h:140,lx:240,ly:120},
 {id:"2",name:"Table 2",seats:16,x:65,y:345,w:30,h:140,lx:80,ly:420},
 {id:"4",name:"Table 4",seats:16,x:225,y:345,w:30,h:140,lx:240,ly:420},
 {id:"5",name:"Table 5",seats:8,x:145,y:375,w:30,h:70,lx:160,ly:410}
@@ -361,8 +371,8 @@ TABLES.forEach(t=>{
  if(t.id==="head"){
   for(let k=0;k<10;k++)pos.push([t.x-8,t.y+(t.h/10)*k+t.h/20]);
   [0,1,2,3,7,8,9,10].forEach(k=>pos.push([t.x+t.w+8,t.y+(t.h/11)*k+t.h/22]));
- }else{const sideSeats=t.seats-(t.topSeat?1:0),half=sideSeats/2,gap=t.h/half;for(let i=0;i<sideSeats;i++){const left=i<half,k=left?i:i-half;pos.push([left?t.x-8:t.x+t.w+8,t.y+gap*k+gap/2]);}}
- if(t.topSeat)pos.push([t.x+t.w/2,t.y-8]);
+ }else{const sideSeats=t.seats-(t.topSeat?1:0),half=t.leftSeats??sideSeats/2;for(let i=0;i<sideSeats;i++){const left=i<half,k=left?i:i-half,gap=t.h/(left?half:sideSeats-half);pos.push([left?t.x-8:t.x+t.w+8,t.y+gap*k+gap/2]);}}
+ if(t.topSeat)pos.splice(t.topSeat-1,0,[t.x+t.w/2,t.y-8]);
  pos.forEach((p,i)=>{
   const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
   c.setAttribute("class","seat");c.id="s"+t.id+"-"+(i+1);
@@ -405,7 +415,7 @@ function pick(id,seat,expandedGuest=null,focusGuest=null){
   p.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();highlight(true);}};
   if(focusGuest===x)rowToFocus=p;
   if(seat&&x[2]===seat){p.style.background="#13294B";p.style.color="#fff";p.style.borderRadius="8px";}
-  const topSeat=t.topSeat&&x[2]===t.seats;
+  const topSeat=t.id!=="1"&&t.topSeat&&x[2]===t.topSeat;
   (x[2]&&!topSeat?(x[2]<=half?cL:cR):extra).appendChild(p);});
  if(l.length){cols.append(cL,cR);b.appendChild(cols);if(extra.childElementCount)b.appendChild(extra);}
  rowToFocus?.focus({preventScroll:true});
@@ -425,9 +435,9 @@ function search(){
 }
 $("#q").addEventListener("input",search);
 let editing=false,sel=null,drag=null,rs=0,delIdx=null;
-try{const s=JSON.parse(localStorage.getItem("seating-december-backup-v3")||"null");if(Array.isArray(s)&&s.length)GUESTS=s;}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("seating-december-backup-v7")||"null");if(Array.isArray(s)&&s.length)GUESTS=s;}catch(e){}
 const pm=t=>{$("#pmsg").textContent=t;};
-function save(){try{localStorage.setItem("seating-december-backup-v3",JSON.stringify(GUESTS));}catch(e){}}
+function save(){try{localStorage.setItem("seating-december-backup-v7",JSON.stringify(GUESTS));}catch(e){}}
 function at(t,s){return GUESTS.findIndex(x=>x[1]===t&&x[2]===s);}
 function paint(){
  document.querySelectorAll(".seat").forEach(e=>{const p=e.id.slice(1).split("-");e.classList.toggle("occ",at(p[0],+p[1])>-1);if(sel!==null)e.classList.toggle("me",GUESTS[sel][1]===p[0]&&GUESTS[sel][2]===+p[1]);});
@@ -483,7 +493,7 @@ $("#lockbtn").onclick=()=>{editing=!editing;document.body.classList.toggle("edit
 $("#copybtn").onclick=()=>{const t="let GUESTS="+JSON.stringify(GUESTS)+";",o=$("#out");o.style.display="block";o.value=t;o.focus();o.select();o.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand("copy");}catch(e){}
  if(ok)pm("Copied! Paste it into your chat with Claude and send.");
  else{try{navigator.clipboard.writeText(t).then(()=>pm("Copied! Paste it into your chat with Claude and send."),()=>pm("Press and hold the text below, choose Select All, then Copy."));}catch(e){pm("Press and hold the text below, choose Select All, then Copy.");}}};
-$("#resetbtn").onclick=()=>{if(!rs){rs=1;$("#resetbtn").textContent="Tap again to confirm";return;}try{localStorage.removeItem("seating-december-backup-v3");}catch(e){}location.reload();};
+$("#resetbtn").onclick=()=>{if(!rs){rs=1;$("#resetbtn").textContent="Tap again to confirm";return;}try{localStorage.removeItem("seating-december-backup-v7");}catch(e){}location.reload();};
 $("#loadbtn").onclick=()=>{
  if(!editing){pm("Tap Unlock to edit first, then load the list.");return;}
  try{
