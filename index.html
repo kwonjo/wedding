@@ -279,7 +279,6 @@ const SEATING={
     "Mariko Azuma"
   ],
   "3": [
-    "Will O'Brian",
     "Moonsun Kang",
     "Jiwoon Jeong",
     "Jiyeon Shin",
@@ -287,14 +286,15 @@ const SEATING={
     "Clemens Pilgram",
     "Nandha Patel",
     "Utsav Patel",
+    "Baran Bodur",
+    "Will O'Brian",
     "Mason Taylor",
     "Casey Garr",
     "Kelly Hsu",
     "Perry Wang",
     "Anne Hu",
     "Enoch Chang",
-    "Tyler Yam",
-    "Baran Bodur"
+    "Tyler Yam"
   ],
   "2": [
     "Cynthia Bridgers",
@@ -348,8 +348,8 @@ const SEAT_MESSAGES = new Map([
  ["Utsav Patel", "Ask Tyler/Enoch about Duke bball"],
  ["Baran Bodur", "Ask Tyler about Fortnite"],
  ["Tyler Yam", "Ask Utsav/Baran which team is better: Duke or UNC"],
- ["Enoch Chang", "Ask Utsav/Nandha about NYC"],
- ["Anne Hu", "Ask Chia-Ching where her family is"],
+ ["Enoch Chang", "Ask Utsav about his favorite spot at Duke"],
+ ["Anne Hu", "Ask Nandha about NYC life"],
  ["Casey Garr", "Ask Kelly about book club"],
  ["Moonsun Kang", "Ask Jiwoon about Daejeon"],
  ["Will O'Brian", "Ask Mason about favorite place to eat in Cary"],
@@ -359,11 +359,12 @@ const SEAT_MESSAGES = new Map([
  ["Ashley Dover", "Ask Nora about San Diego"],
  ["Gigi Taylor", "Ask Semi about her flight"],
  ["Victoria Szabo", "Ask Sadie about her department"],
- ["Jiyeon Shin", "Ask Perry/Kelly about their cat"],
+ ["Jiyeon Shin", "Ask Kelly about their cat"],
  ["Nandha Patel", "Ask Clemens about Munich/LA/Minneapolis life"],
  ["Clemens Pilgram", "Ask Enoch about HK"],
  ["Chia-Ching Wu", "Ask Perry about pickleball"],
- ["Kelly Hsu", "Ask Jiwoon about Cstat"],
+ ["Kelly Hsu", "Ask Chia-Ching about her Taiwan trip"],
+ ["Perry Wang", "Ask Clemens about his Shanghai trip"],
  ["Mason Taylor", "Ask Will about their bird"],
  ["Jiwoon Jeong", "Ask Casey about their dog"],
  ["Warren Christian", "Ask Mariko where her field work was last year"],
@@ -381,7 +382,7 @@ UNSEATED.forEach(n=>GUESTS.push([n,"",null,""]));
 const TABLES=[
 {id:"head",name:"Head Table",seats:18,x:24,y:183,w:30,h:154,lx:39,ly:260},
 {id:"1",name:"Table 1",seats:17,leftSeats:8,topSeat:9,x:65,y:45,w:30,h:130,lx:80,ly:120},
-{id:"3",name:"Table 3",seats:16,x:225,y:45,w:30,h:140,lx:240,ly:120},
+{id:"3",name:"Table 3",seats:16,leftSeats:8,x:225,y:45,w:30,h:140,lx:240,ly:120},
 {id:"2",name:"Table 2",seats:16,x:65,y:345,w:30,h:140,lx:80,ly:420},
 {id:"4",name:"Table 4",seats:16,x:225,y:345,w:30,h:140,lx:240,ly:420},
 {id:"5",name:"Table 5",seats:8,x:145,y:375,w:30,h:70,lx:160,ly:410}
@@ -446,7 +447,7 @@ function pick(id,seat,expandedGuest=null,focusGuest=null){
   p.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();highlight(true);}};
   if(focusGuest===x)rowToFocus=p;
   if(seat&&x[2]===seat){p.style.background="#13294B";p.style.color="#fff";p.style.borderRadius="8px";}
-  const topSeat=t.id!=="1"&&t.topSeat&&x[2]===t.topSeat;
+  const topSeat=t.id!=="1"&&t.id!=="3"&&t.topSeat&&x[2]===t.topSeat;
   (x[2]&&!topSeat?(x[2]<=half?cL:cR):extra).appendChild(p);});
  if(l.length){cols.append(cL,cR);b.appendChild(cols);if(extra.childElementCount)b.appendChild(extra);}
  rowToFocus?.focus({preventScroll:true});
@@ -466,7 +467,7 @@ function search(){
 }
 $("#q").addEventListener("input",search);
 let editing=false,sel=null,drag=null,rs=0,delIdx=null;
-try{const s=JSON.parse(localStorage.getItem("seating-december-backup-v7")||"null");if(Array.isArray(s)&&s.length)GUESTS=s;}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("seating-december-backup-v7")||"null");if(Array.isArray(s)&&s.length){if(!localStorage.getItem("table3-dec9-16seats-migrated")){GUESTS=s.filter(g=>g[1]!=="3"&&!SEATING["3"].includes(g[0])).concat(GUESTS.filter(g=>g[1]==="3"));localStorage.setItem("seating-december-backup-v7",JSON.stringify(GUESTS));localStorage.setItem("table3-dec9-16seats-migrated","1");}else GUESTS=s;}}catch(e){}
 const pm=t=>{$("#pmsg").textContent=t;};
 function save(){try{localStorage.setItem("seating-december-backup-v7",JSON.stringify(GUESTS));}catch(e){}}
 function at(t,s){return GUESTS.findIndex(x=>x[1]===t&&x[2]===s);}
