@@ -665,7 +665,7 @@ function discoverSecret(key){if(secrets.has(key)||!secretKeys.includes(key))retu
 
 document.querySelectorAll("main > section").forEach(section=>{
  const button=document.createElement("button");button.type="button";button.className="wedding-hashtag";button.textContent="#JoSaysIDrew";button.setAttribute("aria-expanded","false");
- const note=document.createElement("div");note.className="wedding-note";note.id=section.id+"-thank-you";note.hidden=true;note.textContent="We're so happy you're here!";
+ const note=document.createElement("div");note.className="wedding-note";note.id=section.id+"-thank-you";note.hidden=true;note.textContent="The bookmark is a small gift from us featuring a Norigae (노리개), a traditional Korean ornament symbolizing good fortune and happiness. We hope it brings you both!";
  button.setAttribute("aria-controls",note.id);
  button.addEventListener("click",()=>{note.hidden=!note.hidden;button.setAttribute("aria-expanded",String(!note.hidden));if(!note.hidden){discoverSecret("note");requestAnimationFrame(()=>requestAnimationFrame(()=>{const nav=document.querySelector("nav");const bottom=nav.getBoundingClientRect().top-20;const delta=note.getBoundingClientRect().bottom-bottom;if(delta>0)window.scrollBy({top:delta,behavior:"auto"});}));}});const row=document.createElement("div");row.className="secret-dittos";row.setAttribute("aria-hidden","true");const count=document.createElement("div");count.className="secret-count";count.setAttribute("aria-live","polite");section.append(button,note,row,count);
 });
