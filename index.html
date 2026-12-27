@@ -251,13 +251,11 @@ const SEATING={
     "Reed Hodges",
     "Charlie Prior",
     "Joanne Chen",
-    "Jaie Johnson",
-    "Al Smith",
+    "Zach Drum",
     "Louis Le",
     "Karlee Schell",
     "Arlene Ramirez",
-    "Kennedy Kirtland",
-    "Zach Drum"
+    "Kennedy Kirtland"
   ],
   "1": [
     "Sandra Lazo de la Vega",
@@ -279,6 +277,13 @@ const SEATING={
     "Mariko Azuma"
   ],
   "3": [
+    "Mason Taylor",
+    "Casey Garr",
+    "Kelly Hsu",
+    "Perry Wang",
+    "Anne Hu",
+    "Enoch Chang",
+    "Tyler Yam",
     "Will O'Brian",
     "Moonsun Kang",
     "Jiwoon Jeong",
@@ -286,15 +291,8 @@ const SEATING={
     "Clemens Pilgram",
     "Nandha Patel",
     "Utsav Patel",
-    "Baran Bodur",
-    "Mason Taylor",
-    "Casey Garr",
-    "Kelly Hsu",
-    "Perry Wang",
-    "Anne Hu",
-    "Enoch Chang",
-    "Tyler Yam"
-  ],
+    "Baran Bodur"
+],
   "2": [
     "Rhett Clodfelter",
     "Taylor Clodfelter",
@@ -316,12 +314,12 @@ const SEATING={
   "5": [
     "Erin Davis",
     "Katie Davis",
-    "Merri Neale",
-    "Thomas Neale",
     "Megan Saunders",
+    "",
+    "Jaie Johnson",
+    "Al Smith",
     "Sabrina McGee",
-    "Tim McGee",
-    ""
+    "Tim McGee"
   ],
   "4": [
     "Mary Riley",
@@ -339,7 +337,7 @@ const SEATING={
     "Pierce Wing",
     "Ashley Wing",
     "Robbie Kearney",
-    "Ted"
+    "Ted Weeks"
   ]
 };
 /* Guests not seated yet (just names): */
@@ -385,12 +383,12 @@ Object.keys(SEATING).forEach(t=>SEATING[t].forEach((n,i)=>{if(n)GUESTS.push([n,t
 UNSEATED.forEach(n=>GUESTS.push([n,"",null,""]));
 /* Table 1 has eight seats on each side and seat 9 at the top; its name is listed on the right. */
 const TABLES=[
-{id:"head",name:"Head Table",seats:18,x:24,y:183,w:30,h:154,lx:39,ly:260},
+{id:"head",name:"Head Table",seats:16,x:24,y:183,w:30,h:154,lx:39,ly:260},
 {id:"1",name:"Table 1",seats:17,leftSeats:8,topSeat:9,x:65,y:45,w:30,h:130,lx:80,ly:120},
-{id:"3",name:"Table 3",seats:15,leftSeats:8,x:225,y:45,w:30,h:140,lx:240,ly:120},
+{id:"3",name:"Table 3",seats:15,leftSeats:7,x:225,y:45,w:30,h:140,lx:240,ly:120},
 {id:"2",name:"Table 2",seats:16,x:65,y:345,w:30,h:140,lx:80,ly:420},
-{id:"4",name:"Table 4",seats:16,x:225,y:345,w:30,h:140,lx:240,ly:420},
-{id:"5",name:"Table 5",seats:8,x:145,y:375,w:30,h:70,lx:160,ly:410}
+{id:"4",name:"Table 4",seats:15,leftSeats:7,x:225,y:345,w:30,h:140,lx:240,ly:420},
+{id:"5",name:"Table 5",seats:7,leftSeats:3,x:145,y:375,w:30,h:70,lx:160,ly:410}
 ];
 const $=s=>document.querySelector(s),tn=id=>TABLES.find(t=>t.id===id).name;
 const g=$("#tables");
@@ -407,14 +405,18 @@ TABLES.forEach(t=>{
  const pos=[];
  if(t.id==="head"){
   for(let k=0;k<10;k++)pos.push([t.x-8,t.y+(t.h/10)*k+t.h/20]);
-  [0,1,2,3,7,8,9,10].forEach(k=>pos.push([t.x+t.w+8,t.y+(t.h/11)*k+t.h/22]));
- }else{const sideSeats=t.seats-(t.topSeat?1:0),half=t.leftSeats??sideSeats/2;for(let i=0;i<sideSeats;i++){const left=i<half,k=left?i:i-half,gap=t.h/(t.id==="3"?half:(left?half:sideSeats-half));pos.push([left?t.x-8:t.x+t.w+8,t.y+gap*k+(t.id==="3"&&!left?gap:gap/2)]);}}
+  [1,2,3,7,8,9].forEach(k=>pos.push([t.x+t.w+8,t.y+(t.h/10)*k]));
+ }else if(t.id==="3"||t.id==="4"){const gap=t.h/8;for(let k=0;k<7;k++)pos.push([t.x-8,t.y+gap*(k+1)]);for(let k=0;k<8;k++)pos.push([t.x+t.w+8,t.y+gap*(k+.5)]);
+ }else if(t.id==="5"){const gap=t.h/4;for(let k=0;k<3;k++)pos.push([t.x-8,t.y+gap*(k+1)]);for(let k=0;k<4;k++)pos.push([t.x+t.w+8,t.y+gap*(k+.5)]);
+ }else{const sideSeats=t.seats-(t.topSeat?1:0),half=t.leftSeats??sideSeats/2;for(let i=0;i<sideSeats;i++){const left=i<half,k=left?i:i-half,gap=t.h/((t.id==="3"||t.id==="5")?half:(left?half:sideSeats-half));pos.push([left?t.x-8:t.x+t.w+8,t.y+gap*k+((t.id==="3"||t.id==="5")&&!left?gap:gap/2)]);}}
+
  if(t.topSeat)pos.splice(t.topSeat-1,0,[t.x+t.w/2,t.y-8]);
  pos.forEach((p,i)=>{
   const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
-  c.setAttribute("class","seat");c.id="s"+t.id+"-"+(i+1);
+  const seatNo=(t.id==="5"&&i>=3)||(t.id==="4"&&i>=2)?i+2:i+1;
+  c.setAttribute("class","seat");c.id="s"+t.id+"-"+seatNo;
   c.setAttribute("cx",p[0]);c.setAttribute("cy",p[1]);c.setAttribute("r",t.id==="head"?5:5.5);
-  c.onclick=()=>seatTap(t.id,i+1);c.addEventListener("pointerdown",ev=>seatDown(ev,t.id,i+1));g.appendChild(c);
+  c.onclick=()=>seatTap(t.id,seatNo);c.addEventListener("pointerdown",ev=>seatDown(ev,t.id,seatNo));g.appendChild(c);
  });
 });
 
@@ -453,7 +455,7 @@ function pick(id,seat,expandedGuest=null,focusGuest=null){
   if(focusGuest===x)rowToFocus=p;
   if(seat&&x[2]===seat){p.style.background="#13294B";p.style.color="#fff";p.style.borderRadius="8px";}
   const topSeat=t.id!=="1"&&t.id!=="3"&&t.topSeat&&x[2]===t.topSeat;
-  (x[2]&&!topSeat?(x[2]<=half?cL:cR):extra).appendChild(p);});
+  (x[2]&&!topSeat?(x[2]<=(id==="4"?8:half)?cL:cR):extra).appendChild(p);});
  if(l.length){cols.append(cL,cR);b.appendChild(cols);if(extra.childElementCount)b.appendChild(extra);}
  rowToFocus?.focus({preventScroll:true});
 }
@@ -472,9 +474,13 @@ function search(){
 }
 $("#q").addEventListener("input",search);
 let editing=false,sel=null,drag=null,rs=0,delIdx=null;
-try{const s=JSON.parse(localStorage.getItem("seating-december-backup-v7")||"null");if(Array.isArray(s)&&s.length){if(!localStorage.getItem("table3-dec25-staggered-migrated")){GUESTS=s.filter(g=>g[0]!=="Chia-Ching Wu"&&g[1]!=="3"&&!SEATING["3"].includes(g[0])).concat(GUESTS.filter(g=>g[1]==="3"));localStorage.setItem("seating-december-backup-v7",JSON.stringify(GUESTS));localStorage.setItem("table3-dec25-staggered-migrated","1");}else GUESTS=s;}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("seating-december-backup-v7")||"null");if(Array.isArray(s)&&s.length){if(!localStorage.getItem("table3-dec27-renumbered-migrated")){GUESTS=s.filter(g=>g[0]!=="Chia-Ching Wu"&&g[1]!=="3"&&!SEATING["3"].includes(g[0])).concat(GUESTS.filter(g=>g[1]==="3"));localStorage.setItem("seating-december-backup-v7",JSON.stringify(GUESTS));localStorage.setItem("table3-dec27-renumbered-migrated","1");}else GUESTS=s;}}catch(e){}
 // Apply updated assignments once to previously saved seating lists.
 try{if(!localStorage.getItem("tables245-dec26-migrated")){const ids=["2","4","5"];const names=new Set(ids.flatMap(t=>SEATING[t]).filter(Boolean));GUESTS=GUESTS.filter(g=>!ids.includes(g[1])&&!names.has(g[0]));ids.forEach(t=>SEATING[t].forEach((n,i)=>{if(n)GUESTS.push([n,t,i+1,""]);}));localStorage.setItem("seating-december-backup-v7",JSON.stringify(GUESTS));localStorage.setItem("tables245-dec26-migrated","1");}}catch(e){}
+// Apply December 27 seating changes to previously saved lists once.
+try{if(!localStorage.getItem("table5-dec27-staggered-v3-migrated")){const names=new Set([...SEATING["5"],"Merri Neale","Thomas Neale"]);GUESTS=GUESTS.filter(g=>g[1]!=="5"&&!names.has(g[0]));SEATING["5"].forEach((n,i)=>{if(n)GUESTS.push([n,"5",i+1,""]);});localStorage.setItem("seating-december-backup-v7",JSON.stringify(GUESTS));localStorage.setItem("table5-dec27-staggered-v3-migrated","1");}}catch(e){}
+// Apply updated Head Table assignments once to previously saved lists.
+try{if(!localStorage.getItem("head-dec27-16-migrated")){const names=new Set(SEATING.head);GUESTS=GUESTS.filter(g=>g[1]!=="head"&&!names.has(g[0]));SEATING.head.forEach((n,i)=>{if(n)GUESTS.push([n,"head",i+1,""]);});localStorage.setItem("seating-december-backup-v7",JSON.stringify(GUESTS));localStorage.setItem("head-dec27-16-migrated","1");}}catch(e){}
 const pm=t=>{$("#pmsg").textContent=t;};
 function save(){try{localStorage.setItem("seating-december-backup-v7",JSON.stringify(GUESTS));}catch(e){}}
 function at(t,s){return GUESTS.findIndex(x=>x[1]===t&&x[2]===s);}
