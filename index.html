@@ -484,6 +484,8 @@ try{if(!localStorage.getItem("tables245-dec26-migrated")){const ids=["2","4","5"
 try{if(!localStorage.getItem("table5-dec27-staggered-v3-migrated")){const names=new Set([...SEATING["5"],"Merri Neale","Thomas Neale"]);GUESTS=GUESTS.filter(g=>g[1]!=="5"&&!names.has(g[0]));SEATING["5"].forEach((n,i)=>{if(n)GUESTS.push([n,"5",i+1,""]);});localStorage.setItem("seating-december-backup-v7",JSON.stringify(GUESTS));localStorage.setItem("table5-dec27-staggered-v3-migrated","1");}}catch(e){}
 // Apply updated Head Table assignments once to previously saved lists.
 try{if(!localStorage.getItem("head-dec27-16-migrated")){const names=new Set(SEATING.head);GUESTS=GUESTS.filter(g=>g[1]!=="head"&&!names.has(g[0]));SEATING.head.forEach((n,i)=>{if(n)GUESTS.push([n,"head",i+1,""]);});localStorage.setItem("seating-december-backup-v7",JSON.stringify(GUESTS));localStorage.setItem("head-dec27-16-migrated","1");}}catch(e){}
+// Update Ted’s name in previously saved seating lists without changing his seat.
+if(GUESTS.some(g=>g[0]==="Ted")){GUESTS=GUESTS.map(g=>g[0]==="Ted"?["Ted Weeks",...g.slice(1)]:g);try{localStorage.setItem("seating-december-backup-v7",JSON.stringify(GUESTS));}catch(e){}}
 const pm=t=>{$("#pmsg").textContent=t;};
 function save(){try{localStorage.setItem("seating-december-backup-v7",JSON.stringify(GUESTS));}catch(e){}}
 function at(t,s){return GUESTS.findIndex(x=>x[1]===t&&x[2]===s);}
